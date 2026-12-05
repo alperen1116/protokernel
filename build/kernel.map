@@ -1,0 +1,266 @@
+
+Girdi bölümleri çıkarıldı
+
+ .comment       0x0000000000000000       0x20 build/kernel.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/kernel.o
+ .comment       0x0000000000000000       0x20 build/mm.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/mm.o
+ .comment       0x0000000000000000       0x20 build/fs.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/fs.o
+ .comment       0x0000000000000000       0x20 build/tty.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/tty.o
+ .comment       0x0000000000000000       0x20 build/proc.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/proc.o
+ .comment       0x0000000000000000       0x20 build/syscall.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/syscall.o
+ .comment       0x0000000000000000       0x20 build/arch.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/arch.o
+ .comment       0x0000000000000000       0x20 build/input.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/input.o
+
+Bellek Ayarları
+
+İsim            Orijin             Uzunluk            Özellikler
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Bağlayıcı betiği ve bellek eşlemesi
+
+                0x0000000000010800                . = 0x10800
+
+.text           0x0000000000010800     0x8c94
+ *(.text.entry)
+ .text.entry    0x0000000000010800       0x1f build/entry.o
+                0x0000000000010800                _start
+ *(.text .text.*)
+ *fill*         0x000000000001081f        0x1 
+ .text          0x0000000000010820      0x222 build/archasm.o
+                0x0000000000010820                load_gdt
+                0x0000000000010840                load_idt
+                0x0000000000010844                load_tr
+                0x00000000000109c6                trap_return
+                0x00000000000109e3                syscall_entry
+                0x0000000000010a27                switch_to
+ *fill*         0x0000000000010a42       0x3e 
+ .text          0x0000000000010a80     0x13e0 build/kernel.o
+                0x0000000000010d90                memset
+                0x0000000000010da0                memcpy
+                0x0000000000010db0                memmove
+                0x0000000000010e00                memcmp
+                0x0000000000010e50                strlen
+                0x0000000000010e80                strcmp
+                0x0000000000010ed0                strcpy
+                0x0000000000010ef0                console_set_enabled
+                0x0000000000010f70                console_fbinfo
+                0x0000000000010fe0                putc
+                0x0000000000011870                puts
+                0x00000000000118a0                put_dec
+                0x0000000000011980                put_hex
+                0x0000000000011a10                klog
+                0x0000000000011ab0                kpanic
+                0x0000000000011af0                kmain
+ *fill*         0x0000000000011e60       0x20 
+ .text          0x0000000000011e80      0x5c8 build/mm.o
+                0x0000000000011e80                pmm_init
+                0x0000000000012000                pmm_alloc
+                0x00000000000120b0                pmm_alloc_contig
+                0x0000000000012190                pmm_free
+                0x0000000000012200                pmm_free_pages
+                0x0000000000012210                pmm_total_pages
+                0x0000000000012220                heap_init
+                0x0000000000012280                kmalloc
+                0x0000000000012340                kzalloc
+                0x0000000000012370                kfree
+                0x00000000000123b0                krealloc
+ *fill*         0x0000000000012448       0x18 
+ .text          0x0000000000012460      0xf8d build/fs.o
+                0x0000000000012510                fs_lookup
+                0x0000000000012870                fs_create
+                0x0000000000012990                fs_unlink
+                0x0000000000012a50                fs_rename
+                0x0000000000012c40                fs_read
+                0x0000000000012c90                fs_write
+                0x0000000000012d20                fs_truncate
+                0x0000000000012d80                fs_nth_child
+                0x0000000000012dc0                fs_path
+                0x0000000000012e90                fs_mkdir_p
+                0x0000000000012f50                fs_count_used
+                0x0000000000012f80                fs_init
+                0x0000000000013170                fs_load_initrd
+ *fill*         0x00000000000133ed       0x13 
+ .text          0x0000000000013400     0x1016 build/tty.o
+                0x00000000000138f0                tty_init
+                0x00000000000139b0                tty_console_setsid
+                0x00000000000139c0                kbd_irq
+                0x0000000000013cd0                tty_read
+                0x0000000000013df0                tty_write
+                0x0000000000013f90                tty_ioctl
+                0x0000000000014190                pty_master_read
+                0x00000000000142a0                pty_master_write
+                0x0000000000014300                pty_ioctl
+                0x00000000000143f0                pty_release
+ *fill*         0x0000000000014416       0x2a 
+ .text          0x0000000000014440     0x2096 build/proc.o
+                0x0000000000014ed0                vm_page_present
+                0x0000000000014f20                proc_map_phys
+                0x0000000000014fd0                user_page_fault
+                0x00000000000150f0                uptr_ok
+                0x00000000000151e0                copy_from_user
+                0x0000000000015220                copy_to_user
+                0x0000000000015260                strncpy_from_user
+                0x00000000000153d0                do_brk
+                0x00000000000154f0                proc_init
+                0x0000000000015530                yield
+                0x0000000000015550                sleep_on
+                0x00000000000155a0                wakeup
+                0x00000000000155e0                timer_tick
+                0x0000000000015690                sched
+                0x0000000000015770                do_execve
+                0x00000000000158e0                proc_spawn_init
+                0x0000000000015a30                do_fork
+                0x0000000000015d40                do_wait4
+                0x0000000000015f30                sig_send
+                0x00000000000160a0                do_exit
+                0x00000000000160b0                do_exit_signal
+                0x00000000000160e0                sig_send_pgrp
+                0x0000000000016130                sig_interrupted
+                0x0000000000016150                signals_deliver
+                0x0000000000016330                do_sigreturn
+                0x00000000000163e0                proc_user_fault
+ *fill*         0x00000000000164d6        0xa 
+ .text          0x00000000000164e0     0x24a8 build/syscall.o
+                0x00000000000164e0                files_init_std
+                0x0000000000016540                files_close_fd
+                0x00000000000168b0                files_close_all
+                0x00000000000168e0                files_dup_all
+                0x0000000000016920                syscall_dispatch
+                0x0000000000018770                syscall_init
+ *fill*         0x0000000000018988       0x38 
+ .text          0x00000000000189c0      0x4ff build/arch.o
+                0x00000000000189c0                set_kernel_stack
+                0x00000000000189d0                arch_init
+                0x0000000000018bf0                trap_handler
+                0x0000000000018e90                pat_init
+ *fill*         0x0000000000018ebf        0x1 
+ .text          0x0000000000018ec0      0x5d4 build/input.o
+                0x0000000000018f30                input_init
+                0x0000000000019010                input_grabbed
+                0x0000000000019020                input_push_key
+                0x0000000000019080                mouse_irq
+                0x0000000000019190                input_read
+                0x0000000000019280                gfx_ioctl
+                0x0000000000019460                gfx_release
+
+.rodata         0x00000000000194a0     0x1fe2
+ *(.rodata .rodata.*)
+ .rodata        0x00000000000194a0      0x180 build/archasm.o
+                0x00000000000194a0                isr_table
+ .rodata        0x0000000000019620      0x5a0 build/kernel.o
+ .rodata.str1.1
+                0x0000000000019bc0      0x156 build/kernel.o
+ *fill*         0x0000000000019d16        0x2 
+ .rodata.str1.8
+                0x0000000000019d18      0x116 build/kernel.o
+ .rodata.str1.1
+                0x0000000000019e2e       0x1e build/mm.o
+ .rodata.str1.1
+                0x0000000000019e4c      0x105 build/fs.o
+ *fill*         0x0000000000019f51        0x7 
+ .rodata.str1.8
+                0x0000000000019f58       0x21 build/fs.o
+ *fill*         0x0000000000019f79        0x7 
+ .rodata        0x0000000000019f80       0x50 build/fs.o
+ .rodata.str1.1
+                0x0000000000019fd0       0x34 build/tty.o
+ *fill*         0x000000000001a004       0x1c 
+ .rodata        0x000000000001a020      0x2da build/tty.o
+ .rodata.str1.1
+                0x000000000001a2fa       0x45 build/proc.o
+ *fill*         0x000000000001a33f        0x1 
+ .rodata.str1.8
+                0x000000000001a340       0x22 build/proc.o
+ .rodata.str1.1
+                0x000000000001a362       0x86 build/syscall.o
+ .rodata.str1.8
+                0x000000000001a3e8       0x3d build/syscall.o
+ *fill*         0x000000000001a425        0x3 
+ .rodata        0x000000000001a428      0xdb8 build/syscall.o
+ .rodata.str1.1
+                0x000000000001b1e0      0x186 build/arch.o
+ *fill*         0x000000000001b366       0x1a 
+ .rodata        0x000000000001b380      0x100 build/arch.o
+ .rodata.cst2   0x000000000001b480        0x2 build/arch.o
+
+.data           0x000000000001b488       0x38
+ *(.data .data.*)
+ .data          0x000000000001b488       0x1c build/kernel.o
+                0x000000000001b498                color
+                0x000000000001b49c                rows
+                0x000000000001b4a0                cols
+ *fill*         0x000000000001b4a4        0x4 
+ .data          0x000000000001b4a8        0x8 build/mm.o
+ .data          0x000000000001b4b0        0x0 build/fs.o
+ .data          0x000000000001b4b0        0x0 build/tty.o
+ .data          0x000000000001b4b0        0x4 build/proc.o
+ .data          0x000000000001b4b4        0x0 build/syscall.o
+ .data          0x000000000001b4b4        0x0 build/arch.o
+ .data          0x000000000001b4b4        0x0 build/input.o
+                0x000000000001b4c0                . = ALIGN (0x10)
+ *fill*         0x000000000001b4b4        0xc 
+                0x000000000001b4c0                __image_end = .
+
+.bss            0x0000000000100000    0x69240
+                0x0000000000100000                __bss_start = .
+ *(.bss .bss.*)
+ .bss           0x0000000000100000        0x8 build/archasm.o
+ *fill*         0x0000000000100008       0x18 
+ .bss           0x0000000000100020    0x159d8 build/kernel.o
+                0x0000000000100020                kmsg_len
+                0x0000000000100040                kmsg_buf
+                0x0000000000104040                kmsg_enabled
+                0x0000000000104044                scr_h
+                0x0000000000104048                scr_w
+                0x000000000010404c                gfx
+ *fill*         0x00000000001159f8        0x8 
+ .bss           0x0000000000115a00    0x20020 build/mm.o
+ .bss           0x0000000000135a20    0x10000 build/fs.o
+                0x0000000000135a20                fs_nodes
+ .bss           0x0000000000145a20     0xbac4 build/tty.o
+ *fill*         0x00000000001514e4       0x1c 
+ .bss           0x0000000000151500    0x16430 build/proc.o
+                0x0000000000151500                cur
+                0x0000000000151520                procs
+ .bss           0x0000000000167930        0x8 build/syscall.o
+ *fill*         0x0000000000167938        0x8 
+ .bss           0x0000000000167940     0x10c8 build/arch.o
+                0x0000000000167940                pat_wc
+                0x0000000000167948                ticks
+                0x0000000000167950                cur_kstack_top
+ *fill*         0x0000000000168a08       0x18 
+ .bss           0x0000000000168a20      0x820 build/input.o
+ *(COMMON)
+                0x0000000000169240                . = ALIGN (0x10)
+                0x0000000000169240                __bss_end = .
+
+/DISCARD/
+ *(.comment)
+ *(.note*)
+ *(.eh_frame*)
+LOAD build/entry.o
+LOAD build/archasm.o
+LOAD build/kernel.o
+LOAD build/mm.o
+LOAD build/fs.o
+LOAD build/tty.o
+LOAD build/proc.o
+LOAD build/syscall.o
+LOAD build/arch.o
+LOAD build/input.o
+OUTPUT(build/kernel.bin binary)
