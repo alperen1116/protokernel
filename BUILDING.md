@@ -1,10 +1,10 @@
-# Building protokernel 0.5 (WSL / Debian / Ubuntu)
+# Building protokernel 0.7.0 (WSL / Debian / Ubuntu)
 
     sudo apt update
     sudo apt install build-essential nasm python3 clang lld
 
     # IMPORTANT in WSL: work inside the Linux filesystem (~/), not /mnt/c/...
-    unzip protokernel-0.5-src.zip -d ~/ && cd ~/protokernel
+    unzip protokernel-0.7.0-src.zip -d ~/ && cd ~/protokernel
     make
     # -> protokernel.img (BIOS + UEFI), build/BOOTX64.EFI (stand-alone UEFI loader)
 

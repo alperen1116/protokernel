@@ -2,13 +2,13 @@
 # Usage:
 #   make                 -> protokernel.img (10 MB)
 #   make IMG_MB=512      -> 512 MB (sparse) image
-#   make VERSION=0.5     -> set the version string
+#   make VERSION=0.7.0     -> set the version string
 #   make run             -> run in QEMU
 CC      ?= gcc
 NASM    ?= nasm
 LD      ?= ld
 IMG_MB  ?= 10
-VERSION ?= 0.5
+VERSION ?= 0.7.0
 IMG     = protokernel.img
 
 CFLAGS  = -m64 -O2 -Wall -Wextra -std=gnu11 -ffreestanding -fno-pie -fno-pic \
@@ -21,7 +21,7 @@ $(shell mkdir -p $(BUILD))
 
 all: $(IMG)
 
-CSRC = kernel mm fs tty proc syscall arch
+CSRC = kernel mm fs tty proc syscall arch input
 OBJS = $(BUILD)/entry.o $(BUILD)/archasm.o $(addprefix $(BUILD)/,$(addsuffix .o,$(CSRC)))
 
 $(BUILD)/entry.o: src/entry.asm
