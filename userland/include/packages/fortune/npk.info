@@ -1,0 +1,4 @@
+name: fortune
+version: 1.0
+desc: Prints a random saying
+run: fortune

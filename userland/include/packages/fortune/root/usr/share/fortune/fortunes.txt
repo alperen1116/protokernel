@@ -1,0 +1,10 @@
+Small kernels grow into big systems, one syscall at a time.
+A boot log is a diary that the machine writes for you.
+Every great desktop started as a rectangle on a framebuffer.
+Make it work, make it right, then make it fast - in that order.
+There are only two hard things: cache invalidation, naming things and off-by-one errors.
+When in doubt, read the source; when not in doubt, read it anyway.
+The best driver is the one you wrote the night before the demo.
+An empty initrd is a clean slate.
+Restart is the oldest debugger and still the most popular.
+Ship small, ship often, keep the panic message readable.

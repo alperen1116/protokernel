@@ -1,0 +1,7 @@
+Neutron Shell (nsh)
+===================
+cmd | cmd    pipes            > >> < 2>   redirection        ; && || &   command lists
+$VAR $(cmd)  expansion        * ? [..]    globbing           NAME=value  variables
+alias ll='ls -l'   shortcuts  type NAME   what a command is  history     previous commands
+Tab completes, Up/Down browse history, Ctrl+C cancels, Ctrl+D exits.
+Startup file: ~/.nshrc
