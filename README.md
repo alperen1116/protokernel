@@ -4,7 +4,7 @@ A small hobby operating system for x86_64 PCs: its own kernel, its own C library
 and the Neutron Shell (`nsh`) as the default login shell. Boots from **legacy BIOS and UEFI (x64)**
 from one hybrid image.
 
-> Status: tested in QEMU (SeaBIOS and OVMF) only, not yet on real hardware.
+> Status: tested in QEMU (SeaBIOS and OVMF) only, The actual hardware was also tested on the Lenovo Ideapad Z510, and the results were fantastic.
 
 ## What is inside
 - **Kernel** (`src/`): long mode, GDT/TSS/IDT, PIT, SYSCALL/SYSRET, per-process page tables with
