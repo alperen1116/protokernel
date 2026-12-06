@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>protokernel - a hobby x86-64 operating system</title>
+<meta name="description" content="protokernel is a small hobby operating system for x86-64 PCs with its own kernel, C library, Neutron desktop and Neutron Shell. Boots on BIOS and UEFI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&display=swap">
+<link rel="stylesheet" href="logo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar"><div class="wrap">
+  <a href="#top" class="pk-logo sm" aria-label="protokernel"><div class="pk-word">protokernel</div><div class="pk-badge"><div class="pk-chip"><span>&gt;_</span></div></div></a>
+  <nav>
+    <a href="#screens">Screenshots</a><a href="#features">Features</a><a href="#download">Download</a><a href="#build">Build</a><a href="#roadmap">Roadmap</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <div class="pk-logo" style="--s:1.25" role="img" aria-label="protokernel logo"><div class="pk-word">protokernel</div><div class="pk-badge"><div class="pk-chip"><span>&gt;_</span></div></div></div>
+    <p class="tag">A hobby operating system for x86-64 PCs, written from scratch: kernel, C library, shell, desktop and package manager.</p>
+    <div class="ver" id="ver">Current version: 0.8.0</div>
+    <div class="btns">
+      <a class="btn" href="https://github.com/alperen1116/protokernel/releases/latest">Download</a>
+      <a class="btn alt" href="https://github.com/alperen1116/protokernel">Source on GitHub</a>
+    </div>
+  </div>
+
+  <section id="screens" class="reveal">
+    <h2>See it run</h2>
+    <p class="lead">Screenshots from protokernel running in QEMU.</p>
+    <div class="panel gallery">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-shot="desktop" aria-selected="true">Desktop</button>
+        <button role="tab" data-shot="software" aria-selected="false">Software</button>
+        <button role="tab" data-shot="files" aria-selected="false">Files</button>
+      </div>
+      <div class="shot"><img id="shot-img" src="img/desktop.png" alt="protokernel screenshot"></div>
+      <p class="cap" id="shot-cap"></p>
+    </div>
+  </section>
+
+  <section id="features" class="reveal">
+    <h2>What is inside</h2>
+    <p class="lead">Everything is small and readable, and nothing is borrowed from another kernel.</p>
+    <div class="grid">
+      <div class="panel card"><div class="ico">64</div><h3>64-bit kernel</h3><p>Processes, <code>fork</code> and <code>execve</code>, signals, pipes, pseudo terminals, a RAM file system and ELF programs.</p></div>
+      <div class="panel card"><div class="ico">N</div><h3>Neutron desktop</h3><p>A Mac OS X style desktop with menu bar, dock, desktop icons, windows, Files, Terminal, Notepad and System tools.</p></div>
+      <div class="panel card"><div class="ico">&gt;_</div><h3>Neutron Shell</h3><p>Pipes, redirections, aliases, history and a colourful prompt. Plus 90+ small commands in <code>/bin</code>.</p></div>
+      <div class="panel card"><div class="ico">U</div><h3>BIOS and UEFI</h3><p>One image for both. Tested on real hardware, USB keyboard and mouse included (xHCI).</p></div>
+      <div class="panel card"><div class="ico">P</div><h3>Package manager</h3><p><code>npk</code> installs <code>.npk</code> files from local folders, with a graphical <b>Software</b> app on top.</p></div>
+      <div class="panel card"><div class="ico">IP</div><h3>Network base</h3><p>Ethernet, ARP, IPv4 and ping over a small NIC driver layer. DHCP, UDP and TCP come next.</p></div>
+    </div>
+  </section>
+
+  <section id="download" class="reveal">
+    <h2>Download</h2>
+    <p class="lead">Write the image to a USB stick with Rufus (DD mode) or put it on a Ventoy stick, or run it in a virtual machine.</p>
+    <div class="panel"><table>
+      <tr><th>File</th><th>Use</th><th></th></tr>
+      <tr><td><b>protokernel.img</b></td><td>Disk image for BIOS and UEFI.</td><td><a class="btn small" href="https://github.com/alperen1116/protokernel/releases/latest/download/protokernel.img">Get it</a></td></tr>
+      <tr><td><b>BOOTX64.EFI</b></td><td>Stand-alone UEFI loader with the kernel inside. Copy to <code>EFI/BOOT/</code> on a FAT drive.</td><td><a class="btn small" href="https://github.com/alperen1116/protokernel/releases/latest/download/BOOTX64.EFI">Get it</a></td></tr>
+    </table></div>
+    <div class="term"><button class="btn small alt copy">Copy</button><pre>$ qemu-system-x86_64 -m 256 -vga std -drive format=raw,file=protokernel.img</pre></div>
+  </section>
+
+  <section id="build" class="reveal">
+    <h2>Build it yourself</h2>
+    <p class="lead">Debian, Ubuntu or WSL. Run <code>make clean</code> after changing headers or the version.</p>
+    <ol class="steps">
+      <li class="panel"><b>Install the tools</b>
+        <div class="term"><button class="btn small alt copy">Copy</button><pre>$ sudo apt install build-essential nasm clang lld python3 qemu-system-x86</pre></div></li>
+      <li class="panel"><b>Build the image</b>
+        <div class="term"><button class="btn small alt copy">Copy</button><pre>$ make clean &amp;&amp; make</pre></div></li>
+      <li class="panel"><b>Try it</b>
+        <div class="term"><button class="btn small alt copy">Copy</button><pre>$ qemu-system-x86_64 -m 256 -vga std -drive format=raw,file=protokernel.img</pre></div></li>
+    </ol>
+  </section>
+
+  <section id="roadmap" class="reveal">
+    <h2>Roadmap</h2>
+    <p class="lead">Where protokernel is going.</p>
+    <div class="road">
+      <div class="panel"><span class="pill">done</span> Kernel, C library, Neutron Shell, Neutron desktop, USB input, package manager</div>
+      <div class="panel"><span class="pill now">now</span> Network: NIC drivers, DHCP, UDP, TCP, DNS, sockets</div>
+      <div class="panel"><span class="pill todo">next</span> Storage drivers and a persistent file system</div>
+      <div class="panel"><span class="pill todo">later</span> Installer that puts protokernel on a disk</div>
+      <div class="panel"><span class="pill todo">far away</span> Split into the protokernel kernel and the Proton OS distribution</div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>protokernel &middot; a hobby operating system &middot; <a href="https://github.com/alperen1116/protokernel">GitHub</a></footer>
+<script src="script.js"></script>
+</body>
+</html>
