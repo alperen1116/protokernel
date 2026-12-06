@@ -1,4 +1,0 @@
-name: guess
-version: 1.0
-desc: Number guessing game
-run: guess

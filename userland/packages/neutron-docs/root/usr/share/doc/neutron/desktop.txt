@@ -1,9 +1,0 @@
-Neutron desktop
-===============
-Menu bar   : Neutron menu (About, Software, wallpapers, Restart, Shut Down), File, Window.
-Dock       : Files, Terminal, Notepad, Processes, System, Software. A dot marks running apps.
-Windows    : red = close, yellow = minimise, green = zoom. Drag the title bar to move,
-             drag the bottom-right corner to resize.
-Right-click on the desktop for a quick menu.
-Keys       : Alt+Tab switch windows, Windows key opens the Neutron menu,
-             Shift+PageUp/PageDown scroll the terminal, Ctrl+Alt+Backspace exits to the console.

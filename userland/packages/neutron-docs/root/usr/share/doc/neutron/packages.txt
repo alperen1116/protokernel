@@ -1,8 +1,0 @@
-Package manager (npk)
-=====================
-npk avail            packages that can be installed (from /usr/share/packages, /home/user, /tmp)
-npk install NAME     install or upgrade from a local .npk file; npk install /tmp/my.npk also works
-npk remove NAME      remove it again
-npk list / info / files
-The Software app in the dock does the same with buttons.
-Build your own package with tools/mknpk.py: a folder with npk.info and a root/ tree.

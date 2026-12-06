@@ -1,4 +1,0 @@
-Notes
------
-- try: neofetch, top, calc 2+2, cal
-- packages: npk avail

@@ -1,4 +1,0 @@
-Welcome to Neutron!
-
-This is your home folder. Double-click files on the desktop to open them in Notepad.
-Open "Software" in the dock to install packages (npk).
